@@ -2,7 +2,7 @@
 
 ## Team Member Introductions
 
-### Ben Koller
+### Ben Kollar
 
 Hiya, I'm Ben or just B. I did my BSc in Computer Science. I've also spent the last two years working as a software engineer for a company called Bytesnap who specialise in doing embedded device software. My current interests are around physical simulation and embodied AI; I want to get more into physical robotics in general. In my spare time I do rock climbing.
 
