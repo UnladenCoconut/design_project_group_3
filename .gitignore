@@ -1,0 +1,129 @@
+# Leo Rover group workspace
+# Colcon / ament out-of-source build, plus the usual laptop junk.
+# Do not ignore package.xml, setup.py, setup.cfg, launch/, urdf/xacro,
+# or authored Nav2 maps (*.yaml + *.pgm). Those are source.
+
+### ROS 2 / colcon ###
+build/
+install/
+log/
+
+# Generated interface code
+srv/_*.py
+msg/_*.py
+action/_*.py
+
+# Runtime dumps. Authored maps stay tracked.
+*.bag
+*.bag.active
+*.db3
+*.db3-wal
+*.db3-shm
+*.mcap
+*.pcd
+.ros/
+
+# Generated docs
+*.dox
+*.wikidoc
+
+### CMake ###
+# In-source leftovers if someone runs cmake inside a package.
+# Makefile is intentionally not ignored: a root Makefile must stay visible.
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+CMakeUserPresets.json
+_deps/
+*-prefix/
+cmake-build-*/
+compile_commands.json
+
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+dist/
+wheels/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Tests and type checkers
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+
+# Local envs and secrets. Commit nothing from these.
+.env
+.venv/
+venv/
+env/
+ENV/
+
+# Notebook scratch
+.ipynb_checkpoints/
+
+# Extension modules. Real ones land in build/ or install/.
+*.so
+
+### Linux ###
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*.icloud
+
+### Windows ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+### Visual Studio Code ###
+# Share launch/tasks/extensions. settings.json is per machine
+# (NUC paths, interpreter) and stays ignored.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.history/
+*.vsix
+
+### JetBrains ###
+# Whole directory: user state, caches, and plugin files churn in a group repo.
+.idea/
+*.iml
+*.iws
+out/
+
+### Other editors ###
+.project
+.cproject
+qtcreator-*
+*.user
+CMakeLists.txt.user
+.#*
+.spyproject
+.spyderproject
