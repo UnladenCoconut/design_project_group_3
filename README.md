@@ -20,7 +20,7 @@ I’m Jiacheng, but you can call me Jason. I did my postgrad study in Robotics E
 
 ### Yuzhou "Ross" Li
 
-(pending)
+I'm Ross. I did a BEng in Electronic Information Engineering. I’m most confident with physical hardware, electronics, actuator and mechanical design-related work. My final-year undergraduate project was a test rig for soft fluidic actuators, so I have experience with pneumatic systems, mechanical fixtures, testing and calibration. I also have experience using SolidWorks for mechanical modelling, including modelling a complete chessboard system with chess pieces and a mechanical mechanism for picking and placing the pieces. I’m particularly interested in contributing to the actuator, electronics, mechanical design, hardware and testing/integration side of the project. I’m still developing my experience with robotics software, and I’m keen to build these skills during the project. In my spare time I love watching the F1 race. 
 
 ## Processes
 
