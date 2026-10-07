@@ -1,0 +1,28 @@
+name: ros-ci
+
+on:
+  push:
+    branches:
+      feature/ci
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest   
+    steps:
+      - name: Login to GitHub Container Registry (ghcr.io)
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ vars.GHCR_USERNAME }}
+          password: ${{ secrets.GIT_AUTH_TOKEN }}
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: set up Docker Buildx
+        uses:  docker/setup-buildx-action@v4
+      - name: build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          context: "{{defaultContext}}:ci"
+          file: jazzy-ros-buildenv.Dockerfile
+          tags: ghcr.io/unladencoconut/jazzy-ros-buildenv:latest

@@ -1,0 +1,36 @@
+unexport AMENT_PREFIX_PATH 
+unexport COLCON_PREFIX_PATH 
+unexport CMAKE_PREFIX_PATH
+
+BASHRC := "set -euo pipefail && export PS4=''"
+ROS_ENV := ". install/setup.bash &&" + BASHRC
+
+clean:
+	rm -rf install build log
+
+lint packages_dir=".": (build packages_dir)
+	#!/bin/bash
+	{{ROS_ENV}}
+	cd  '{{packages_dir}}'
+	set -x
+	colcon lint
+	ruff check --fix
+
+test packages_dir=".": (lint packages_dir)
+	#!/bin/bash
+	{{ROS_ENV}}
+	set -x
+	colcon test --return-code-on-test-failure --event-handlers console_cohesion+
+
+
+build packages_dir=".":
+	#!/bin/bash
+	. /opt/ros/jazzy/setup.sh
+	{{BASHRC}}
+	echo "Colcon Packages:"
+	echo -e "\t $(colcon list --base-paths '{{packages_dir}}')"
+	set -x 
+	colcon build --base-paths '{{packages_dir}}'
+
+[default]
+all packages_dir=".": (test packages_dir)
