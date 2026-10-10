@@ -38,7 +38,11 @@ lint-check packages_dir=".": (ruff-check packages_dir) (build packages_dir)
 	#validate fix arg
 	{{ROS_ENV}}
 	set -x
-	colcon lint
+
+	#try to use colcon lint only if it is present.
+	if python3 -m pip show colcon-lint; then
+		colcon lint
+	fi
 
 test packages_dir=".": (lint packages_dir)
 	#!/bin/bash
@@ -58,8 +62,16 @@ build packages_dir=".":
 	{{BASHRC}}
 	echo "Colcon Packages:"
 	echo -e "\t $(colcon list --base-paths '{{packages_dir}}')"
-	set -x 
-	colcon build --symlink-install --base-paths '{{packages_dir}}'
+
+	#try to use colcon cache only if it is present.
+	if python3 -m pip show colcon-cache; then
+		COLCON_CACHE_ARGS="--packages-skip-cache-valid"
+		set -x
+		colcon cache lock
+	fi
+	set -x
+	colcon build --symlink-install --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""}
+
 
 #current lint and test are broken for the leo rover submodule sources
 [default]
