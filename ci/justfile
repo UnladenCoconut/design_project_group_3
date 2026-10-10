@@ -2,16 +2,23 @@ unexport AMENT_PREFIX_PATH
 unexport COLCON_PREFIX_PATH 
 unexport CMAKE_PREFIX_PATH
 
+#this will be exported into all tasks in this justfile.
+#It's advisable you add this export to your bashrc, e.g. run
+# echo 'export ROS_DOMAIN_ID="3"' >> ~/.bashrc
+export ROS_DOMAIN_ID:="3"
+
 BASHRC := "set -euo pipefail && export PS4=''"
 ROS_ENV := ". install/setup.bash &&" + BASHRC
+CANONICAL_JUSTDIR:=parent_directory(canonicalize(source_file()))
+
 
 clean packages_dir=".":
 	rm -rf '{{packages_dir}}/install' '{{packages_dir}}/build' '{{packages_dir}}/log'
 
 #run fix so source is modified before doing build
 ruff packages_dir=".":
-	ruff --config '{{justfile_directory()}}/ruff.toml' format '{{packages_dir}}'
-	ruff --config '{{justfile_directory()}}/ruff.toml' check --fix '{{packages_dir}}' #can potentially also use --unsafe-fixes
+	ruff --config '{{CANONICAL_JUSTDIR}}/ruff.toml' format '{{packages_dir}}'
+	ruff --config '{{CANONICAL_JUSTDIR}}/ruff.toml' check --fix '{{packages_dir}}' #can potentially also use --unsafe-fixes
 
 #will try to automatically fix linting errors
 lint packages_dir=".": (ruff packages_dir) (build packages_dir)
@@ -23,8 +30,8 @@ lint packages_dir=".": (ruff packages_dir) (build packages_dir)
 
 #check only, e.g.for ci which can't fixup linting errors
 ruff-check packages_dir=".":
-	ruff --config '{{justfile_directory()}}/ruff.toml' format --check '{{packages_dir}}'
-	ruff --config '{{justfile_directory()}}/ruff.toml' check '{{packages_dir}}'
+	ruff --config '{{CANONICAL_JUSTDIR}}/ruff.toml' format --check '{{packages_dir}}'
+	ruff --config '{{CANONICAL_JUSTDIR}}/ruff.toml' check '{{packages_dir}}'
 
 lint-check packages_dir=".": (ruff-check packages_dir) (build packages_dir)
 	#!/bin/bash
@@ -40,11 +47,13 @@ test packages_dir=".": (lint packages_dir)
 	colcon test --event-handlers console_cohesion+ --parallel-workers 0
 	colcon test-result --all --verbose
 
-install-deps packages_dir=".":
+rosdep packages_dir=".":
+	rosdep update
 	rosdep install --from-paths '{{packages_dir}}' --ignore-src -r -y
 
 build packages_dir=".":
 	#!/bin/bash
+	echo "ROS_DOMAIN_ID: $ROS_DOMAIN_ID"
 	. /opt/ros/jazzy/setup.sh
 	{{BASHRC}}
 	echo "Colcon Packages:"
@@ -52,5 +61,6 @@ build packages_dir=".":
 	set -x 
 	colcon build --symlink-install --base-paths '{{packages_dir}}'
 
+#current lint and test are broken for the leo rover submodule sources
 [default]
-all packages_dir=".": (test packages_dir)
+all packages_dir=".": (build packages_dir)

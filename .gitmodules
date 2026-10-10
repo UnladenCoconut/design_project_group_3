@@ -1,0 +1,6 @@
+[submodule "leo_rover_ws/src/leo_simulator-ros2"]
+	path = leo_rover_ws/src/leo_simulator-ros2
+	url = https://github.com/LeoRover/leo_simulator-ros2.git
+[submodule "leo_rover_ws/src/leo_common-ros2"]
+	path = leo_rover_ws/src/leo_common-ros2
+	url = https://github.com/LeoRover/leo_common-ros2.git
