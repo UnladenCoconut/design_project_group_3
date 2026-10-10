@@ -5,23 +5,43 @@ unexport CMAKE_PREFIX_PATH
 BASHRC := "set -euo pipefail && export PS4=''"
 ROS_ENV := ". install/setup.bash &&" + BASHRC
 
-clean:
-	rm -rf install build log
+clean packages_dir=".":
+	rm -rf '{{packages_dir}}/install' '{{packages_dir}}/build' '{{packages_dir}}/log'
 
-lint packages_dir=".": (build packages_dir)
+#run fix so source is modified before doing build
+ruff packages_dir=".":
+	ruff --config '{{justfile_directory()}}/ruff.toml' format '{{packages_dir}}'
+	ruff --config '{{justfile_directory()}}/ruff.toml' check --fix '{{packages_dir}}' #can potentially also use --unsafe-fixes
+
+#will try to automatically fix linting errors
+lint packages_dir=".": (ruff packages_dir) (build packages_dir)
 	#!/bin/bash
+	#validate fix arg
 	{{ROS_ENV}}
-	cd  '{{packages_dir}}'
 	set -x
 	colcon lint
-	ruff check --fix
+
+#check only, e.g.for ci which can't fixup linting errors
+ruff-check packages_dir=".":
+	ruff --config '{{justfile_directory()}}/ruff.toml' format --check '{{packages_dir}}'
+	ruff --config '{{justfile_directory()}}/ruff.toml' check '{{packages_dir}}'
+
+lint-check packages_dir=".": (ruff-check packages_dir) (build packages_dir)
+	#!/bin/bash
+	#validate fix arg
+	{{ROS_ENV}}
+	set -x
+	colcon lint
 
 test packages_dir=".": (lint packages_dir)
 	#!/bin/bash
 	{{ROS_ENV}}
 	set -x
-	colcon test --return-code-on-test-failure --event-handlers console_cohesion+
+	colcon test --event-handlers console_cohesion+ --parallel-workers 0
+	colcon test-result --all --verbose
 
+install-deps packages_dir=".":
+	rosdep install --from-paths '{{packages_dir}}' --ignore-src -r -y
 
 build packages_dir=".":
 	#!/bin/bash
@@ -30,7 +50,7 @@ build packages_dir=".":
 	echo "Colcon Packages:"
 	echo -e "\t $(colcon list --base-paths '{{packages_dir}}')"
 	set -x 
-	colcon build --base-paths '{{packages_dir}}'
+	colcon build --symlink-install --base-paths '{{packages_dir}}'
 
 [default]
 all packages_dir=".": (test packages_dir)

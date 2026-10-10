@@ -1,0 +1,19 @@
+line-length = 99
+extend-exclude = ['build','install','log']
+
+[lint]
+select = ["Q", "I", "D","D213", "E","F", "B"]
+ignore = ["D10", "D212"]
+
+[format]
+quote-style="single"
+
+[lint.flake8-quotes]
+inline-quotes = "single"
+docstring-quotes = "double"
+
+[lint.pydocstyle]
+convention = "pep257"
+
+[lint.isort]
+force-sort-within-sections = true
