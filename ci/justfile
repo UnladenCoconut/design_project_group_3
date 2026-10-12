@@ -70,7 +70,7 @@ build packages_dir=".":
 		colcon cache lock
 	fi
 	set -x
-	colcon build --symlink-install --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""}
+	colcon build --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""}
 
 
 #current lint and test are broken for the leo rover submodule sources
