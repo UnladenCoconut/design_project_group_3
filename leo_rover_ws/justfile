@@ -3,6 +3,12 @@ import 'build-commands.just'
 leo-gz: (build)
 	#!/bin/bash
 	{{ROS_ENV}}
+
+	#when running the simulator, prevent it's discovery on the network,
+	#so if you're connected to the LeoRover you dont mix simulated odometry data
+	#with the rover whilst someone is using it.
+	export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+	
 	export QT_QPA_PLATFORM='xcb' #gazebo will crash on a Qt Wayland backend
 	ros2 launch leo_gz_bringup leo_gz.launch.py & \
 	ros2 launch gui_controller_leo gui_controller.launch.py
