@@ -24,7 +24,7 @@ sudo apt install -y ros-jazzy-desktop ros-dev-tools
 ```
 - Additional apt packages: 
 ```bash
-sudo apt install -y python3-tk
+sudo apt install -y python3-tk ros-jazzy-imu-tools
 ```
 - Just Command Runner ([see below](#the-just-command-runner)): 
 ```bash

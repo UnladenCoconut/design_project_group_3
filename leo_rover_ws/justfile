@@ -1,5 +1,7 @@
 import 'build-commands.just'
 
+export QT_QPA_PLATFORM:='xcb' #gazebo and rviz will crash on a Qt Wayland backend
+
 leo-gz: (build)
 	#!/bin/bash
 	{{ROS_ENV}}
@@ -9,9 +11,18 @@ leo-gz: (build)
 	#with the rover whilst someone is using it.
 	export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 	
-	export QT_QPA_PLATFORM='xcb' #gazebo will crash on a Qt Wayland backend
 	ros2 launch leo_gz_bringup leo_gz.launch.py & \
 	ros2 launch gui_controller_leo gui_controller.launch.py
+
+leo-controller:
+	#!/bin/bash
+	{{ROS_ENV}}
+	ros2 launch gui_controller_leo gui_controller.launch.py
+
+leo-rviz:
+	#!/bin/bash
+	{{ROS_ENV}}
+	ros2 run rviz2 rviz2 -t "{CONFIG_FILENAME}::{NAMESPACE}" -d leo_rover.rviz
 
 leo-camera:
 	open 'http://10.0.0.1'
