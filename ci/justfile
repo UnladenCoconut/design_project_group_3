@@ -7,10 +7,13 @@ unexport CMAKE_PREFIX_PATH
 # echo 'export ROS_DOMAIN_ID="3"' >> ~/.bashrc
 export ROS_DOMAIN_ID:="3"
 
+[unix]
+set shell := ['bash','-uc']
+
 BASHRC := "set -euo pipefail && export PS4=''"
 ROS_ENV := ". install/setup.bash &&" + BASHRC
 CANONICAL_JUSTDIR:=parent_directory(canonicalize(source_file()))
-
+REPO_ROOT:=parent_directory(CANONICAL_JUSTDIR)
 
 clean packages_dir=".":
 	rm -rf '{{packages_dir}}/install' '{{packages_dir}}/build' '{{packages_dir}}/log'
@@ -72,6 +75,25 @@ build packages_dir=".":
 	set -x
 	colcon build --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""}
 
+devshell:
+	{{BASHRC}}
+	set -x
+	docker buildx build -t jazzy-ros-buildenv:latest -f {{CANONICAL_JUSTDIR}}/jazzy-ros-buildenv.Dockerfile {{CANONICAL_JUSTDIR}}
+	docker run \
+		-e TERM=xterm-256color \
+		-v {{REPO_ROOT}}:{{REPO_ROOT}}:rw \
+		-v "$HOME/.Xauthority:$HOME/.Xauthority:rw" \
+		-e DISPLAY="$DISPLAY" \
+		-v "/tmp/.X11-unix:/tmp/.X11-unix:rw" \
+		-v /dev/dri:/dev/dri \
+		--net host \
+		--privileged \
+		-u $(id -u):$(id -g) \
+		-w {{REPO_ROOT}} \
+		-it jazzy-ros-buildenv bash
+
+# --gpus all \
+# -e NVIDIA_DRIVER_CAPABILITIES="all" \
 
 #current lint and test are broken for the leo rover submodule sources
 [default]
