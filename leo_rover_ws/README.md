@@ -1,7 +1,37 @@
 
 # Leo Rover ROS2 Workspace
 
-### The ['just'](https://just.systems/man/en/) command runner
+## Setup steps
+
+### Leo Rover submodules
+External repositories, e.g. leo rover common and simulator are added here as git submodules. You will need to run:
+```bash
+git submodule update --init --recursive
+```
+to pull their sources locally after you do a `git clone`.
+
+### System dependencies
+Assuming you are on Ubuntu 24.04:
+
+- [ROS2 Jazzy Setup](https://ros2-tutorial.readthedocs.io/en/latest/installation.html):
+```bash
+sudo add-apt-repository universe
+export ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F\" '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo $VERSION_CODENAME)_all.deb" # If using Ubuntu derivatives use $UBUNTU_CODENAME
+sudo dpkg -i /tmp/ros2-apt-source.deb
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ros-jazzy-desktop ros-dev-tools
+```
+- Additional apt packages: 
+```bash
+sudo apt install -y python3-tk
+```
+- Just Command Runner ([see below](#the-just-command-runner)): 
+```bash
+sudo snap install just --classic
+```
+
+## The ['just'](https://just.systems/man/en/) command runner
 
 [`just`](https://just.systems/man/en/) is a command runner, similar to a modern version of GNU Make.\
 We use it here to make running certain tasks simpler to do and consistent.
