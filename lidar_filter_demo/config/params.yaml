@@ -1,0 +1,21 @@
+rplidar_node:
+  ros__parameters:
+    serial_port: /dev/ttyUSB0
+    serial_baudrate: 256000
+    frame_id: laser
+    inverted: false
+    angle_compensate: true
+
+lidar_filter_demo:
+  ros__parameters:
+    near_enabled: true
+    near: 0.20                  # metres
+    denoise: true
+    min_cluster_points: 4       # connected returns
+    body_enabled: false
+    resolution: 0.03            # metres per grid cell
+    inflation: 0.20             # metres of visual buffer
+    extent: 4.0
+    timeout: 1.0
+    show_raw: false
+    show_rejected: false
