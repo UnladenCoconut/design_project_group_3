@@ -73,7 +73,7 @@ build packages_dir=".":
 		colcon cache lock
 	fi
 	set -x
-	colcon build --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""}
+	colcon build --base-paths '{{packages_dir}}' ${COLCON_CACHE_ARGS:-""} --symlink-install
 
 devshell:
 	{{BASHRC}}
@@ -81,7 +81,7 @@ devshell:
 	docker buildx build -t jazzy-ros-buildenv:latest -f {{CANONICAL_JUSTDIR}}/jazzy-ros-buildenv.Dockerfile {{CANONICAL_JUSTDIR}}
 	docker run \
 		-e TERM=xterm-256color \
-		-v {{REPO_ROOT}}:{{REPO_ROOT}}:rw \
+		-v $HOME:$HOME:rw \
 		-v "$HOME/.Xauthority:$HOME/.Xauthority:rw" \
 		-e DISPLAY="$DISPLAY" \
 		-v "/tmp/.X11-unix:/tmp/.X11-unix:rw" \
