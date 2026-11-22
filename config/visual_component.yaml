@@ -1,0 +1,28 @@
+# visual_component workspace-wide parameters: settings that every package shares and
+# that should change everywhere at once.
+# Priority: command line name:=value > <package>/config/params.yaml > this file.
+# A package YAML that repeats one of these keys overrides the value here; normally don't.
+# Restart after editing; no colcon build needed; no hot reload.
+# Relative paths are resolved from the visual_component workspace root.
+visual_component:
+  # System Python; no virtual environment is created or used.
+  python: /usr/bin/python3.12
+
+  # ---------- Live camera (live mode only) ----------
+  width: 640
+  height: 480
+  # Requested capture FPS; processing may be slower.
+  fps: 30
+  # Empty = pick any connected camera. With several cameras, set the serial (keep the quotes).
+  # Final camera confirmed by the user: D435, serial "134322071576" (see RGBD_calibration/data/).
+  # Left empty for compatibility with the D435i used earlier on the Jetson; set "134322071576"
+  # once only that camera is used.
+  serial: ""
+  # Save 100 frames then exit; 0 = run continuously (keeps writing to disk).
+  frames: 100
+  # true = show a window; set false without a desktop (e.g. ssh without -X).
+  preview: true
+
+  # ---------- Output ----------
+  # When a package's output is empty, a new <package>_<time>_<random> folder is created here.
+  output_root: runs

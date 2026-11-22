@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visual_component"
+version = "0.2.0"
+description = "Leo Rover Team 3 vision: RGB-D calibration, YOLO object detection, HSV blob grasp candidates"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26,<3",
+  "PyYAML>=6,<7",
+  "opencv-python>=4.10,<6",
+]
+
+[project.optional-dependencies]
+# Only YOLO_object_detection needs torch/ultralytics.
+yolo = ["torch>=2.6,<3", "ultralytics==8.4.177"]
+live = ["pyrealsense2>=2.58,<3"]
+# Hand-eye solve script only.
+calibration = ["scipy"]
+
+[project.scripts]
+YOLO_object_detection = "YOLO_object_detection.cli:main"
+HSV_blob_grab = "HSV_blob_grab.__main__:main"
+HSV_blob_grab_node = "HSV_blob_grab.node:main"
+
+[tool.setuptools]
+packages = ["RGBD_calibration", "YOLO_object_detection", "HSV_blob_grab"]
+
+[tool.setuptools.package-data]
+RGBD_calibration = ["config/*.yaml", "data/*.json", "data/*/*.json"]
+YOLO_object_detection = ["config/*.yaml"]
+HSV_blob_grab = ["config/*.yaml"]

@@ -1,0 +1,137 @@
+# HSV_blob_grab package parameters (formerly gripper_HSV); camera / frames / preview / Python
+# are in config/visual_component.yaml.
+# Launch:   ros2 launch ~/visual_component/launch/HSV_blob_grab.launch.py
+# Override: append e.g. depth:=true frames:=0
+# This launches the Python command line: no ROS topics are published and the arm is not moved.
+HSV_blob_grab:
+  # live: real camera; replay: one original RGB image, no camera or depth needed.
+  mode: live
+  # ---------- Targets ----------
+  # Classes to detect this run; only the listed colours are computed, all others are skipped.
+  #   red      pink      orange      blue      purple
+  #   green_cylinder   green_cuboid
+  #   (the two greens share one colour and are told apart by top-view shape:
+  #    round = cylinder, square or bar = cuboid)
+  # [all] = all seven classes above. Example: colors: [red, green_cylinder]
+  # Override: colors:="[red, pink]"
+  colors: [all]
+  # This package's colour thresholds; relative to the workspace root.
+  hsv_config: HSV_blob_grab/config/hsv.yaml
+  # Empty = whole image; e.g. "100 80 500 400" (right/bottom bounds exclusive).
+  # Re-select the ROI after the camera moves; do not reuse an old target position.
+  roi: ""
+  # ---------- Shape ----------
+  # long/short >= this: bar, close across the short side (180 deg symmetric).
+  min_aspect_ratio: 1.1
+  # Otherwise use the fill ratio (blob area / rectangle area): square ~1.0, circle ~0.785.
+  # >= this: square (close across either side, 90 deg symmetric); else round (any direction).
+  square_fill_ratio: 0.88
+  # depth:=true enables metric camera-frame candidates; false opens the colour stream only.
+  depth: false
+  # HSV has no class probability (confidence is always null); this is a deterministic
+  # geometric quality gate: score = min(rectangle fill, 8x8-px tile depth coverage,
+  # plane inlier ratio * (1 - RMS/0.003 m)). Without depth only the fill term exists and
+  # no 3D pose is output. Fixed gates: depth coverage >= 0.25, plane inliers >= 0.7.
+  min_quality: 0.5
+  # 0 (default) suppresses any positive overlap between candidate rectangles; 1 = mask
+  # de-duplication only. May remove a real neighbouring object.
+  overlap_iou: 0.0
+  # Need 3 consecutive independent source frames; 5-frame rolling median; a repeated
+  # image is never counted as new evidence.
+  confirm_frames: 3
+  smoothing_window: 5
+  # A gap / dropped frame / lost target over 150 ms invalidates immediately and restarts
+  # confirmation; an old valid pose is never reused.
+  max_gap_s: 0.15
+  # Same-colour association needs displacement <= 50 px AND rotated-rectangle IoU >= 0.1;
+  # a colour change restarts confirmation.
+  association_px: 50.0
+  # Jumps over 20 mm / 25 deg reject the frame and restart confirmation (not a robot limit).
+  max_jump_m: 0.02
+  max_angle_deg: 25.0
+  # ---------- Replay only ----------
+  # Must be an original image, not an already coloured overlay.
+  rgb: samples/red_2/rgb.png
+  # With depth:=true a single image needs its native depth and matching calibration;
+  # nothing is rescaled to fake alignment.
+  depth_image: ""
+  calibration: ""
+  # Non-empty selects .db3 sequence playback (takes priority over rgb). The 2026-10-28
+  # recordings are RGB-only, so depth:=true refuses them.
+  recording: ""
+  start_frame: 0
+  replay_frames: 0
+  # Also save a preview video for .db3 playback; fixed 30 fps, not real time; per-frame
+  # JSON keeps the original timestamps.
+  video: false
+  # ---------- Output ----------
+  # Empty: creates <output_root>/HSV_blob_grab_<time>_<random>; a given folder must not exist.
+  output: ""
+
+# =====================================================================
+# HSV_blob_grab_node: ROS 2 node that subscribes to the camera driver and publishes
+# stabilized grasp poses.
+# Start the camera first in another terminal (other nodes can use it too):
+#   ros2 launch realsense2_camera rs_launch.py align_depth.enable:=true
+# Then this node:
+#   ros2 launch ~/visual_component/launch/HSV_blob_grab_node.launch.py
+# Published topics (/<node_name>/...):
+#   detections       std_msgs/String  JSON: class, status, stable pose, current pose, depth per object
+#   stable_poses     geometry_msgs/PoseArray  LOCKED poses only (order: JSON stable_order)
+#   candidate_poses  geometry_msgs/PoseArray  this frame's raw poses (order: JSON candidate_order)
+#   overlay          sensor_msgs/Image  annotated image, view with rqt_image_view
+# Poses are in the camera optical frame (colour image frame_id), metres:
+#   x = gripper closing direction (along the drawn mid-line), z = surface normal (towards
+#   the camera), y = z x x.
+# Not robot commands; conversion to robot coordinates will come from RGBD_calibration.
+# =====================================================================
+HSV_blob_grab_node:
+  node_name: hsv_blob_grab
+
+  # ---------- Camera topics (realsense2_camera default names) ----------
+  color_topic: /camera/camera/color/image_raw
+  # Must be depth aligned to colour: start the driver with align_depth.enable:=true.
+  depth_topic: /camera/camera/aligned_depth_to_color/image_raw
+  camera_info_topic: /camera/camera/aligned_depth_to_color/camera_info
+  # Max time difference (s) when pairing the three messages.
+  sync_slop_s: 0.05
+  # RealSense 16UC1 depth is in millimetres -> 0.001 m.
+  depth_scale: 0.001
+
+  # ---------- Rate ----------
+  # Frames processed/published per second; always the newest frame, older ones are dropped.
+  rate_hz: 5.0
+  # true publishes ~/overlay (for debugging; turn off to save a little time and bandwidth).
+  publish_overlay: true
+
+  # ---------- Targets (see colors above) ----------
+  #   red  pink  orange  blue  purple  green_cylinder  green_cuboid   [all] = every one
+  colors: [all]
+  roi: ""
+  hsv_config: HSV_blob_grab/config/hsv.yaml
+  min_aspect_ratio: 1.1
+  square_fill_ratio: 0.88
+  min_quality: 0.5
+  overlap_iou: 0.0
+
+  # ---------- Stabilization (LOCKED pose after 5-10 s of consistent observations) ----------
+  # Status: COLLECTING -> LOCKED (only then published on stable_poses)
+  #         UNSTABLE = jitter or the block was moved; NO_POSE = no valid depth pose right now.
+  # The camera must stay still during the window (stop the arm at the inspection pose).
+  # Window length in seconds: only observations within it are used. 5-10 recommended.
+  window_s: 5.0
+  # Valid poses needed inside the window (5 Hz x 5 s ~ 25; 15 leaves margin).
+  min_samples: 15
+  # Observations must span this fraction of the window (0.8 -> at least 4 s).
+  min_span_ratio: 0.8
+  # No valid pose for this long -> NO_POSE; an object missing for longer is dropped.
+  max_gap_s: 1.0
+  # Same colour within this many pixels between frames = same object.
+  association_px: 60.0
+  # Observations this far from the median are outliers; the rest decide stability:
+  outlier_position_m: 0.01
+  outlier_angle_deg: 10.0
+  min_inlier_ratio: 0.7
+  # LOCKED only if position RMS jitter and closing-axis jitter are below these.
+  max_position_std_m: 0.003
+  max_angle_std_deg: 3.0

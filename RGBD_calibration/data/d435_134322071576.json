@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "selection": {
+    "status": "user_confirmed_final_camera",
+    "confirmed_date": "2026-11-04",
+    "camera_model": "RealSense D435",
+    "serial_number": "134322071576",
+    "firmware_version": "5.12.7.150"
+  },
+  "provenance": {
+    "type": "factory_calibration_snapshot_from_sdk_recording",
+    "recording": "/home/student/Documents/20261104_161742.db3",
+    "recording_sha256": "4cb5f42495cb69a524e8799d01b04350cebffa5a18d0865cb57a3667d05e91b7",
+    "archived_at": "2026-11-04 16:34 GMT",
+    "verification_directory": "/home/student/realsenseseg/verification/checker_range_20261104_161742",
+    "new_zhang_intrinsic_calibration_performed": false
+  },
+  "depth": {
+    "width": 848,
+    "height": 480,
+    "fx": 417.555237,
+    "fy": 417.555237,
+    "ppx": 428.337158,
+    "ppy": 237.054779,
+    "model": "brown_conrady",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "K": [
+      [
+        417.555237,
+        0.0,
+        428.337158
+      ],
+      [
+        0.0,
+        417.555237,
+        237.054779
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "color": {
+    "width": 640,
+    "height": 480,
+    "fx": 604.205078,
+    "fy": 603.242737,
+    "ppx": 323.181274,
+    "ppy": 252.501358,
+    "model": "inverse_brown_conrady",
+    "coeffs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "K": [
+      [
+        604.205078,
+        0.0,
+        323.181274
+      ],
+      [
+        0.0,
+        603.242737,
+        252.501358
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "scale": 0.001,
+  "rotation": [
+    [
+      0.999678,
+      0.025331,
+      0.001285
+    ],
+    [
+      -0.025329,
+      0.999678,
+      -0.001571
+    ],
+    [
+      -0.001324,
+      0.001538,
+      0.999998
+    ]
+  ],
+  "translation": [
+    0.014889,
+    -0.000319,
+    0.000231
+  ],
+  "frame": "color_optical",
+  "alignment": "native_projected_not_resized",
+  "recorded_strings": {
+    "/device_0/sensor_0/Depth_0/camera_info": [
+      "width=848;height=480;fx=417.555237;ppx=428.337158;fy=417.555237;ppy=237.054779;model=Brown Conrady;coeffs=0,0,0,0,0"
+    ],
+    "/device_0/sensor_1/Color_0/camera_info": [
+      "width=640;height=480;fx=604.205078;ppx=323.181274;fy=603.242737;ppy=252.501358;model=Inverse Brown Conrady;coeffs=0,0,0,0,0"
+    ],
+    "/device_0/sensor_0/option/Depth_Units/value": [
+      "0.001000"
+    ],
+    "/device_0/sensor_0/Depth_0/tf/ref_0": [
+      "rotation=1.000000,0.000000,0.000000,0.000000,1.000000,0.000000,0.000000,0.000000,1.000000;translation=0.000000,0.000000,0.000000"
+    ],
+    "/device_0/sensor_1/Color_0/tf/ref_0": [
+      "rotation=0.999678,-0.025329,-0.001324,0.025331,0.999678,0.001538,0.001285,-0.001571,0.999998;translation=0.014889,-0.000319,0.000231"
+    ]
+  },
+  "conventions": {
+    "intrinsics_units": "pixels",
+    "depth_units": "metres per raw uint16 unit",
+    "xyz_units": "metres",
+    "optical_axes": "x right, y down, z forward",
+    "rotation_storage": "row-major 3x3; raw SDK string is column-major",
+    "extrinsics_direction": "depth_optical -> color_optical",
+    "extrinsics_equation": "p_color = rotation @ p_depth + translation",
+    "depth_intrinsics": "native Depth 848x480, not aligned-to-color intrinsics",
+    "color_intrinsics": "Color640x480; do not reuse for other resolutions"
+  },
+  "limitations": [
+    "Use only with serial134322071576 and the matching stream profiles.",
+    "For live acquisition read calibration from the active SDK stream profile; aligned depth requires its own returned intrinsics.",
+    "This file archives parameters; it does not change launch settings, device calibration, or depth compensation.",
+    "No ruler ground-truth accuracy, hand-eye, TCP or executable grasp acceptance."
+  ]
+}

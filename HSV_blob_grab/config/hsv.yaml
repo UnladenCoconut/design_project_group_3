@@ -1,0 +1,54 @@
+# OpenCV HSV inclusive ranges. Colour IDs are independent from the YOLO model.
+# Latest RGB-only SDK recording plus two same-day supplemental recordings;
+# pink uses the existing 20261021 RGB seed. See verification/hsv_latest_20261028.
+version: 2
+opencv_hsv: true
+min_area_px: 100
+morphology_kernel: 3
+classes:
+- id: 0
+  label: pink
+  ranges:
+  - {lower: [153, 35, 110], upper: [179, 150, 255]}
+  - {lower: [160, 40, 70], upper: [179, 130, 109]}
+  - {lower: [0, 35, 110], upper: [2, 110, 255]}
+- id: 1
+  label: purple
+  ranges:
+  - {lower: [106, 70, 30], upper: [113, 139, 180]}
+  - {lower: [114, 70, 30], upper: [128, 210, 180]}
+  - {lower: [125, 20, 30], upper: [164, 140, 125]}
+- id: 2
+  label: green
+  ranges:
+  - {lower: [38, 65, 30], upper: [95, 255, 220]}
+- id: 3
+  label: blue
+  ranges:
+  - {lower: [96, 140, 25], upper: [113, 255, 255]}
+- id: 4
+  label: red
+  ranges:
+  - {lower: [0, 140, 35], upper: [5, 255, 255]}
+  - {lower: [172, 120, 35], upper: [179, 255, 255]}
+- id: 5
+  label: orange
+  ranges:
+  - {lower: [6, 150, 60], upper: [20, 255, 255]}
+- id: 6
+  label: yellow
+  ranges:
+  - {lower: [21, 100, 50], upper: [36, 255, 255]}
+calibration:
+  evidence: verification/hsv_latest_20261028
+  latest_recording: /home/student/Documents/20261028_142847.db3
+  supplemental_recordings: [20261028_142754.db3, 20261028_142401.db3]
+  pink_reference: /home/student/robot_system_project/data/blocks_annotation_20261021_redpink/images/20261021_160622__001.png
+  method: Visually selected object-interior RGB samples and full-frame runtime overlay inspection, not human-GT optimization.
+  overlap_policy: First matching class in listed order; morphology then exclusive pixels.
+  limitations:
+  - All three new recordings contain RGB only; no depth or 3D geometry acceptance.
+  - Pink is absent from the new recordings; checked only on earlier real RGB seeds.
+  - Touching same-colour objects merge; colour thresholds do not identify shape.
+  - Skin, wood and other coloured scenery can match; thresholds are scene/light dependent.
+  - No measured precision, recall or independent-scene accuracy without human ground truth.

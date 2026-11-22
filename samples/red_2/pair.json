@@ -1,0 +1,15 @@
+{
+  "image": "rgb.png",
+  "depth": "depth.png",
+  "source": "/home/student/Documents/red_2.db3",
+  "recording": "red_2",
+  "color_message_id": 2142,
+  "depth_message_id": 2150,
+  "color_timestamp_ns": 2806633177,
+  "depth_timestamp_ns": 2814106891,
+  "color_header_stamp_ns": 2806633177,
+  "depth_header_stamp_ns": 2814106891,
+  "depth_delta_ns": 7473714,
+  "source_pixels_verified": true,
+  "alignment": "native_depth_not_resized"
+}

@@ -1,0 +1,6 @@
+# Runtime dependencies; use .[live] from pyproject.toml for the RealSense binding.
+numpy>=1.26,<3
+PyYAML>=6,<7
+opencv-python>=4.10,<6
+torch>=2.6,<3
+ultralytics==8.4.177

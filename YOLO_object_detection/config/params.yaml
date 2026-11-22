@@ -1,0 +1,25 @@
+# YOLO_object_detection package parameters; camera / frames / preview / Python are in
+# config/visual_component.yaml.
+# Launch:   ros2 launch ~/visual_component/launch/YOLO_object_detection.launch.py
+# Override: append e.g. frames:=10 conf:=0.4
+# This is not a ROS node: these are launch/CLI settings, not ros__parameters.
+YOLO_object_detection:
+  # live: real camera; replay: offline sample (no camera needed).
+  mode: live
+
+  # ---------- Model and inference ----------
+  # YOLO26n-seg original eight-class checkpoint; red_1/red_2 are merged into seven output classes.
+  model: YOLO_object_detection/models/best.pt
+  # Confidence threshold: higher usually removes low-confidence results; accuracy not validated.
+  conf: 0.25
+  imgsz: 384
+  device: cpu
+
+  # ---------- Offline input (replay only) ----------
+  rgb: samples/blue/rgb.png
+  depth: samples/blue/depth.png
+  calibration: samples/blue/calibration.json
+
+  # ---------- Output ----------
+  # Empty: a new folder is created under output_root; a given folder must not exist yet.
+  output: ""

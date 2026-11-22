@@ -1,0 +1,23 @@
+# RGBD_calibration parameters: camera identity, intrinsics/extrinsics files, calibration board.
+# Read by RGBD_calibration.load_params(); relative paths are resolved from the workspace root.
+# Note: live capture always uses the intrinsics of the stream profile returned by the SDK;
+#       the files registered here are archived snapshots and never override live values.
+RGBD_calibration:
+  # ---------- Final camera (confirmed 2026-11-04) ----------
+  camera_model: RealSense D435
+  camera_serial: "134322071576"
+  # Factory intrinsics + native depth->colour extrinsic snapshot (p_color = R @ p_depth + t, metres).
+  # Valid only for this serial with RGB 640x480 / depth 848x480; other resolutions need new values.
+  intrinsics_file: RGBD_calibration/data/d435_134322071576.json
+
+  # ---------- Calibration board ----------
+  checkerboard_cols: 9        # inner corners per row
+  checkerboard_rows: 6        # inner corners per column
+  checkerboard_square_m: 0.025
+
+  # ---------- Hand-eye extrinsic (eye-in-hand) ----------
+  # p_flange = T_flange_color @ p_color; flange = J6 mounting face, NOT the two-finger centre (TCP).
+  handeye_file: RGBD_calibration/data/handeye_20261118/result.json
+  # false: offline candidate (hold-out residuals 23-32 mm / 2.2-3.7 deg); no online code may use it.
+  # Set to true only after a physical re-check passes.
+  handeye_deployed: false
