@@ -1,0 +1,29 @@
+{
+  "image": "calibration064.png",
+  "robot": {
+    "angles": [
+      -4.74,
+      -2.37,
+      -112.06,
+      38.4,
+      0.43,
+      -2.54
+    ],
+    "coords": [
+      169.9,
+      -77.3,
+      183.9,
+      -166.01,
+      -0.18,
+      -92.16
+    ],
+    "moving": 0,
+    "reference_frame": null,
+    "end_type": null,
+    "started_ns": 1792641903511879387,
+    "finished_ns": 1792641903566208239
+  },
+  "saved_local_ns": 1796231776870738524,
+  "hardware_synchronized": false,
+  "units": "J1..J6 deg; x/y/z mm; rx/ry/rz deg"
+}

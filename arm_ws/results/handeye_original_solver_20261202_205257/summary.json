@@ -1,0 +1,169 @@
+{
+  "output": "/home/student/arm_ws/results/handeye_original_solver_20261202_205257",
+  "original_solver_sha256": "03800569a13a6508ab3890c08e69a65e3442fea27b13c8f9ce61005bbd5bd556",
+  "solver_exception": null,
+  "protected_files": 204,
+  "protected_hashes_unchanged": true,
+  "runtime_config_changed": false,
+  "hardware_accessed": false,
+  "accepted_for_runtime": false,
+  "adaptation": "Original solve() unchanged; populate COORDS from CSV, symlink original images as view_NN, redirect outputs only.",
+  "assumptions": [
+    "Fixed board across this capture batch",
+    "9x6 inner corners; 25mm pitch",
+    "Archived 640x480 K and zero distortion",
+    "get_coords is base/flange, scipy xyz Euler; reference/end settings unknown"
+  ],
+  "holdout_role": "Last 3 views select method, not an independent final test.",
+  "result_file": "/home/student/arm_ws/results/handeye_original_solver_20261202_205257/data/handeye_result_20261202-205318.json",
+  "selected_method": "DANIILIDIS",
+  "train_count": 97,
+  "holdout_views": [
+    98,
+    99,
+    100
+  ],
+  "flipped_views": [],
+  "methods": {
+    "TSAI": {
+      "proper_rigid_transform": true,
+      "det_R": 1.0,
+      "translation_mm": [
+        45.73449085207029,
+        -7.100696193559697,
+        -37.40445790505945
+      ],
+      "train": {
+        "max_mm": 106.05365467192514,
+        "rms_mm": 43.52275874874517,
+        "max_deg": 7.949973621054742
+      },
+      "holdout_px": {
+        "98": 28.464331265849257,
+        "99": 19.43085536135568,
+        "100": 33.52125362769161
+      },
+      "holdout_mean_px": 27.13881341829885,
+      "passes_original_printed_rule_of_thumb": false,
+      "euler_xyz_deg": [
+        -0.03488482274836299,
+        -0.8283850783154596,
+        128.6773679481216
+      ]
+    },
+    "PARK": {
+      "proper_rigid_transform": true,
+      "det_R": 1.0000000000000013,
+      "translation_mm": [
+        47.91372159624131,
+        -4.353847135363782,
+        -34.02062447124606
+      ],
+      "train": {
+        "max_mm": 96.60184888208175,
+        "rms_mm": 41.037952908818156,
+        "max_deg": 8.346858979418947
+      },
+      "holdout_px": {
+        "98": 24.959737115510123,
+        "99": 18.52381266209204,
+        "100": 33.97057236951832
+      },
+      "holdout_mean_px": 25.81804071570683,
+      "passes_original_printed_rule_of_thumb": false,
+      "euler_xyz_deg": [
+        -0.2025228957752861,
+        -0.8940202748286645,
+        131.69230760090687
+      ]
+    },
+    "HORAUD": {
+      "proper_rigid_transform": true,
+      "det_R": 1.0000000000000016,
+      "translation_mm": [
+        47.972158852312155,
+        -4.313373868844712,
+        -33.90342376053555
+      ],
+      "train": {
+        "max_mm": 96.50320397508516,
+        "rms_mm": 41.00541466130221,
+        "max_deg": 8.350262132032091
+      },
+      "holdout_px": {
+        "98": 24.841226688796546,
+        "99": 18.393494090877947,
+        "100": 33.848191327483434
+      },
+      "holdout_mean_px": 25.69430403571931,
+      "passes_original_printed_rule_of_thumb": false,
+      "euler_xyz_deg": [
+        -0.19168364259820095,
+        -0.8904429340260765,
+        131.7740886509656
+      ]
+    },
+    "DANIILIDIS": {
+      "proper_rigid_transform": true,
+      "det_R": 1.0000000000000007,
+      "translation_mm": [
+        48.81901126158399,
+        -3.7667145742415946,
+        -43.84237397220269
+      ],
+      "train": {
+        "max_mm": 97.84917426266367,
+        "rms_mm": 40.79898070745528,
+        "max_deg": 8.440603322271913
+      },
+      "holdout_px": {
+        "98": 23.2486061399964,
+        "99": 17.014144684805007,
+        "100": 31.459044795051856
+      },
+      "holdout_mean_px": 23.907265206617755,
+      "passes_original_printed_rule_of_thumb": false,
+      "euler_xyz_deg": [
+        -0.24828116065277514,
+        -0.9292585565571068,
+        132.32281859742994
+      ]
+    }
+  },
+  "T_flange_color_m": [
+    [
+      -0.6732184727158832,
+      -0.7394033789981932,
+      0.007715641266178129,
+      0.048819011261583986
+    ],
+    [
+      0.739265762345788,
+      -0.6732487433987387,
+      -0.01490845851591445,
+      -0.003766714574241595
+    ],
+    [
+      0.016217910389291407,
+      -0.00433274025000423,
+      0.9998590934449368,
+      -0.04384237397220268
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "training_relative_rotation_translation_system": {
+    "singular_values": [
+      65.96006444313029,
+      65.13613566046816,
+      19.62157309051244
+    ],
+    "rank": 3,
+    "condition_number": 3.361609394866702
+  },
+  "selected_numeric_valid": true
+}

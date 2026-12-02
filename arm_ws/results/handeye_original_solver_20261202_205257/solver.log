@@ -1,0 +1,114 @@
+Annotated images: /home/student/arm_ws/results/handeye_original_solver_20261202_205257/annotated (corner indices; red 0 = origin end)
+Usable views (image + COORDS): 100
+  view_01: reprojection 0.22 px, distance 875 mm
+  view_02: reprojection 0.12 px, distance 891 mm
+  view_03: reprojection 0.07 px, distance 907 mm
+  view_04: reprojection 0.13 px, distance 896 mm
+  view_05: reprojection 0.12 px, distance 1059 mm
+  view_06: reprojection 0.12 px, distance 1034 mm
+  view_07: reprojection 0.33 px, distance 861 mm
+  view_08: reprojection 0.32 px, distance 841 mm
+  view_09: reprojection 0.26 px, distance 859 mm
+  view_10: reprojection 0.15 px, distance 871 mm
+  view_11: reprojection 0.16 px, distance 946 mm
+  view_12: reprojection 0.15 px, distance 959 mm
+  view_13: reprojection 0.22 px, distance 946 mm
+  view_14: reprojection 0.24 px, distance 861 mm
+  view_15: reprojection 0.36 px, distance 845 mm
+  view_16: reprojection 0.11 px, distance 922 mm
+  view_17: reprojection 0.09 px, distance 910 mm
+  view_18: reprojection 0.10 px, distance 1004 mm
+  view_19: reprojection 0.09 px, distance 1002 mm
+  view_20: reprojection 0.09 px, distance 1195 mm
+  view_21: reprojection 0.09 px, distance 1170 mm
+  view_22: reprojection 0.16 px, distance 1122 mm
+  view_23: reprojection 0.09 px, distance 947 mm
+  view_24: reprojection 0.15 px, distance 899 mm
+  view_25: reprojection 0.33 px, distance 875 mm
+  view_26: reprojection 0.11 px, distance 906 mm
+  view_27: reprojection 0.11 px, distance 909 mm
+  view_28: reprojection 0.31 px, distance 844 mm
+  view_29: reprojection 0.34 px, distance 854 mm
+  view_30: reprojection 0.14 px, distance 1066 mm
+  view_31: reprojection 0.09 px, distance 1160 mm
+  view_32: reprojection 0.13 px, distance 1023 mm
+  view_33: reprojection 0.15 px, distance 1002 mm
+  view_34: reprojection 0.20 px, distance 957 mm
+  view_35: reprojection 0.15 px, distance 936 mm
+  view_36: reprojection 0.14 px, distance 994 mm
+  view_37: reprojection 0.20 px, distance 947 mm
+  view_38: reprojection 0.22 px, distance 954 mm
+  view_39: reprojection 0.09 px, distance 970 mm
+  view_40: reprojection 0.20 px, distance 937 mm
+  view_41: reprojection 0.19 px, distance 921 mm
+  view_42: reprojection 0.27 px, distance 958 mm
+  view_43: reprojection 0.26 px, distance 925 mm
+  view_44: reprojection 0.08 px, distance 976 mm
+  view_45: reprojection 0.10 px, distance 953 mm
+  view_46: reprojection 0.16 px, distance 955 mm
+  view_47: reprojection 0.07 px, distance 1167 mm
+  view_48: reprojection 0.14 px, distance 1147 mm
+  view_49: reprojection 0.26 px, distance 1092 mm
+  view_50: reprojection 0.23 px, distance 1099 mm
+  view_51: reprojection 0.27 px, distance 1096 mm
+  view_52: reprojection 0.26 px, distance 1105 mm
+  view_53: reprojection 0.08 px, distance 1072 mm
+  view_54: reprojection 0.11 px, distance 1003 mm
+  view_55: reprojection 0.21 px, distance 1030 mm
+  view_56: reprojection 0.18 px, distance 1003 mm
+  view_57: reprojection 0.24 px, distance 964 mm
+  view_58: reprojection 0.08 px, distance 1120 mm
+  view_59: reprojection 0.14 px, distance 1068 mm
+  view_60: reprojection 0.14 px, distance 994 mm
+  view_61: reprojection 0.33 px, distance 945 mm
+  view_62: reprojection 0.08 px, distance 1107 mm
+  view_63: reprojection 0.10 px, distance 1083 mm
+  view_64: reprojection 0.23 px, distance 1061 mm
+  view_65: reprojection 0.16 px, distance 1074 mm
+  view_66: reprojection 0.10 px, distance 1069 mm
+  view_67: reprojection 0.18 px, distance 1043 mm
+  view_68: reprojection 0.11 px, distance 987 mm
+  view_69: reprojection 0.10 px, distance 929 mm
+  view_70: reprojection 0.16 px, distance 1065 mm
+  view_71: reprojection 0.09 px, distance 1192 mm
+  view_72: reprojection 0.18 px, distance 1126 mm
+  view_73: reprojection 0.14 px, distance 1133 mm
+  view_74: reprojection 0.08 px, distance 1125 mm
+  view_75: reprojection 0.22 px, distance 1112 mm
+  view_76: reprojection 0.23 px, distance 1105 mm
+  view_77: reprojection 0.10 px, distance 1203 mm
+  view_78: reprojection 0.16 px, distance 1191 mm
+  view_79: reprojection 0.24 px, distance 1181 mm
+  view_80: reprojection 0.09 px, distance 976 mm
+  view_81: reprojection 0.09 px, distance 1110 mm
+  view_82: reprojection 0.09 px, distance 1108 mm
+  view_83: reprojection 0.14 px, distance 1112 mm
+  view_84: reprojection 0.09 px, distance 1097 mm
+  view_85: reprojection 0.11 px, distance 1044 mm
+  view_86: reprojection 0.09 px, distance 932 mm
+  view_87: reprojection 0.22 px, distance 877 mm
+  view_88: reprojection 0.23 px, distance 884 mm
+  view_89: reprojection 0.12 px, distance 885 mm
+  view_90: reprojection 0.20 px, distance 870 mm
+  view_91: reprojection 0.20 px, distance 865 mm
+  view_92: reprojection 0.08 px, distance 1091 mm
+  view_93: reprojection 0.17 px, distance 837 mm
+  view_94: reprojection 0.25 px, distance 811 mm
+  view_95: reprojection 0.18 px, distance 876 mm
+  view_96: reprojection 0.12 px, distance 987 mm
+  view_97: reprojection 0.12 px, distance 1007 mm
+  view_98: reprojection 0.09 px, distance 1047 mm
+  view_99: reprojection 0.09 px, distance 1033 mm
+  view_100: reprojection 0.29 px, distance 992 mm
+  max rotation between training views: 179.4 deg
+
+=== Method B: AX=XB (OpenCV calibrateHandEye) ===
+  TSAI       t=[   45.7,   -7.1,  -37.4] mm  board-in-base spread max 106.1 mm / 7.95 deg   held-out reprojection 28.5 19.4 33.5 px
+  PARK       t=[   47.9,   -4.4,  -34.0] mm  board-in-base spread max 96.6 mm / 8.35 deg   held-out reprojection 25.0 18.5 34.0 px
+  HORAUD     t=[   48.0,   -4.3,  -33.9] mm  board-in-base spread max 96.5 mm / 8.35 deg   held-out reprojection 24.8 18.4 33.8 px
+  DANIILIDIS t=[   48.8,   -3.8,  -43.8] mm  board-in-base spread max 97.8 mm / 8.44 deg   held-out reprojection 23.2 17.0 31.5 px
+  -> picked DANIILIDIS (smallest held-out reprojection error)
+
+Saved: /home/student/arm_ws/results/handeye_original_solver_20261202_205257/data/handeye_result_20261202-205318.json
+To use it: in grasp_pipeline config/default.yaml set calibration.handeye_source to this file and update handeye_sha256 (sha256sum).
+Rule of thumb: board-in-base spread < 3 mm and held-out reprojection < 3 px is usable; above 10 px, check COORDS and views first.

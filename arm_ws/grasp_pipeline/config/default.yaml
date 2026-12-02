@@ -1,0 +1,53 @@
+# grasp_pipeline default configuration (structure follows Seeed reBot-DevArm-Grasp).
+# Units: mm and degrees unless a key ends in _m. All 4x4 matrices map column vectors B -> A (T_A_B).
+
+camera:
+  serial: "134322071576"          # D435, eye-in-hand
+  depth_radius_px: 4              # only used by target.source=fixed_pixel
+
+calibration:
+  # Hand-eye T_flange_color is read from this file; the hash pins the exact version.
+  handeye_source: /home/student/visual_component/RGBD_calibration/data/handeye_20261118/result.json
+  handeye_sha256: 1ee1af41cb11e4f7883231348413635461f704e11234eab0edbb7efc9144b87c
+  # Nominal CAD TCP (gripper closed point) relative to the flange. Not measured on the real gripper.
+  cad_source: /home/student/arm_ws/src/arm_hover/arm_hover/cad_validation.json
+  cad_sha256: 5e6172891d8902cec3185b9f364c2e7abe1e7139d3a20a6320601afa4bc5d7ae
+  T_flange_tcp_m:
+    - [-1.0, 0.0, 0.0, 0.001002]
+    - [ 0.0, 0.0, 1.0, -0.01203]
+    - [ 0.0, 1.0, 0.0, 0.085373]
+    - [ 0.0, 0.0, 0.0, 1.0]
+  # Base-frame translation added to every detected point (reBot hand_eye_compensation_m).
+  # Fill from measured residuals only; keep 0 until a test shows a repeatable offset.
+  hand_eye_compensation_mm: {x: 0.0, y: 0.0, z: 0.0}
+
+target:
+  source: hsv_node                # hsv_node | fixed_pixel
+  detections_topic: /hsv_blob_grab/detections
+  label: green_cuboid
+  timeout_s: 30
+  fixed_pixel: [445, 420]         # legacy; the camera driver must be stopped for this source
+  fixed_pixel_reference_angles_deg: [0.87, -45.87, -0.61, -46.4, -0.87, 45.7]
+
+grasp:
+  orientation_mode: vertical_down # vertical_down | preserve_current
+  hover_clearance_m: 0.20         # TCP above the detected top surface (inspection pose)
+  pregrasp_offset_m: 0.08         # TCP above the grasp point before the final descent
+  insertion_depth_m: 0.015        # grasp point goes this far BELOW the detected top surface
+  retreat_offset_m: 0.10          # TCP above the grasp point after closing
+  min_tcp_z_mm: null              # reject any planned TCP below this base z; null = not commissioned
+
+robot:
+  ssh_host: arm
+  ssh_socket: /home/student/.hermes/cache/scratch/arm-interactive.sock
+  speed: 5                        # controller units 1..10
+  timeout_s: 40
+  max_translation_mm: 100.0       # one command may move the flange at most this far
+  max_joint_change_deg: 60.0      # refuse a different IK branch
+  require_initial_j6_45: false
+  joint_min_deg: [-167.99695511030868, -139.99650766226534, -149.9946211872982, -149.9946211872982, -154.9965427387903, -90.0]
+  joint_max_deg: [167.99695511030868, 139.99650766226534, 149.9946211872982, 149.9946211872982, 159.99846429028239, 179.9998479605043]
+
+paths:
+  visual_root: /home/student/visual_component
+  results_dir: /home/student/arm_ws/results

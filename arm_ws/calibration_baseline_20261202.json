@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-02",
+  "purpose": "Team-selected provisional baseline for offset measurement and optimisation next week",
+  "selected_as_development_baseline": true,
+  "accepted_for_runtime": false,
+  "applied_to_runtime_config": false,
+  "transform_convention": "T_A_B maps column-vector coordinates from B to A; matrix translations are metres",
+  "handeye": {
+    "source": "results/handeye_original_solver_20261202_205257/data/handeye_result_20261202-205318.json",
+    "diagnostics": "results/handeye_original_solver_20261202_205257/summary.json",
+    "selected_method": "DANIILIDIS",
+    "T_flange_color_m": [
+      [
+        -0.6732184727158832,
+        -0.7394033789981932,
+        0.007715641266178129,
+        0.048819011261583986
+      ],
+      [
+        0.739265762345788,
+        -0.6732487433987387,
+        -0.01490845851591445,
+        -0.003766714574241595
+      ],
+      [
+        0.016217910389291407,
+        -0.00433274025000423,
+        0.9998590934449368,
+        -0.04384237397220268
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "euler_xyz_deg": [
+      -0.24828116065277514,
+      -0.9292585565571068,
+      132.32281859742994
+    ],
+    "training_position_rms_mm": 40.79898070745528,
+    "training_position_max_mm": 97.84917426266367,
+    "method_selection_holdout_px": {
+      "98": 23.2486061399964,
+      "99": 17.014144684805007,
+      "100": 31.459044795051856
+    },
+    "passes_original_reference_targets": false,
+    "assumptions": [
+      "Fixed board across this capture batch",
+      "9x6 inner corners; 25mm pitch",
+      "Archived 640x480 K and zero distortion",
+      "get_coords is base/flange, scipy xyz Euler; reference/end settings unknown"
+    ]
+  },
+  "tcp": {
+    "source": "grasp_pipeline/calibration/data/tcp_missing_fit_20261202/result.json",
+    "tool_point": "pencil_tip_not_independently_measured_grasp_centre",
+    "sample_count": 269,
+    "orientation_calibrated": false,
+    "pen_protrusion_from_grasp_centre_mm": 35.0,
+    "pen_direction_confirmed": false,
+    "missing_record_inference": "Missing corner (5,6) is weakly preferred by controller and held-out grid diagnostics; (5,5) remains plausible. URDF pivot-only RMS slightly favours (5,5). Do not claim a unique missing pose.",
+    "routes": {
+      "controller_get_coords_xyz_assumption": {
+        "tip_flange_mm": [
+          6.8830959510794285,
+          5.479418434580012,
+          121.51947899216897
+        ],
+        "rms_mm": 5.26692969039081,
+        "max_mm": 17.164364232751954,
+        "conditional_grip_center_if_pen_outward_is_flange_positive_z_mm": [
+          6.8830959510794285,
+          5.479418434580012,
+          86.51947899216897
+        ],
+        "grip_center_condition_confirmed": false
+      },
+      "nominal_urdf_fk": {
+        "tip_flange_mm": [
+          6.816936530798709,
+          5.415646678090184,
+          120.57779817365156
+        ],
+        "rms_mm": 5.36063686829739,
+        "max_mm": 17.914172975961467,
+        "conditional_grip_center_if_pen_outward_is_flange_positive_z_mm": [
+          6.816936530798709,
+          5.415646678090184,
+          85.57779817365156
+        ],
+        "grip_center_condition_confirmed": false
+      }
+    }
+  },
+  "compensation": {
+    "measured": false,
+    "base_translation_mm": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    }
+  },
+  "next_steps": [
+    "Check frame and tool conventions",
+    "Explicitly integrate the selected baselines into a reviewed runtime configuration",
+    "Measure physical offsets at multiple positions/orientations",
+    "Apply supported compensation and optimise from measured residuals"
+  ]
+}
